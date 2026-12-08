@@ -58,7 +58,10 @@ a{color:var(--blue)}
 .ucc .xnote p b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);font-weight:600}
 .ucc .uch{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);font-weight:600;margin:16px 0 0}
 #svids[hidden]{display:none}
-#svids .ytbox{border-top:0;padding-top:0;margin:18px 0 6px}
+#svids .ytbox{border-top:0;padding-top:0;margin:4px 0 14px}
+.sheadt{min-width:0}
+.shead.hasvid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,46%);gap:8px 26px;align-items:start}
+@media (max-width:900px){ .shead.hasvid{display:block} #svids .ytbox{margin:14px 0 8px} }
 @media (max-width:520px){
   .top-row{flex-wrap:wrap;gap:6px 12px}
   .toptabs{flex-wrap:nowrap;gap:5px}
@@ -156,7 +159,9 @@ body.locked{overflow:hidden}
 .rows[hidden]{display:none}
 #notes[hidden]{display:none}
 #notes .lead{color:var(--soft);font-size:16px;margin:0 0 4px}
-.xnote{border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:14px 0 0}
+.xnote{border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:14px 0 0;display:flow-root}
+.xnote > .ytbox{float:right;width:46%;max-width:460px;margin:2px 0 12px 24px;padding-top:0;border-top:0}
+@media (max-width:760px){ .xnote > .ytbox{float:none;width:auto;max-width:none;margin:4px 0 14px} }
 .xnote h3{margin:0 0 8px;font-size:19px}
 .xnote p{margin:0 0 10px;font-size:17px;line-height:1.5}
 .xnote pre{margin:0 0 10px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
@@ -171,11 +176,12 @@ body.locked{overflow:hidden}
 .ytplay .yttitle{font-size:15px;color:#d8dbe2}
 .ytplay:hover .yttri{filter:brightness(1.12)}
 .ytplay:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
-.xnote p.ytmeta,.xnote p.ytlinks{font-size:15px;color:var(--soft);margin:8px 0 0;line-height:1.45}
-.xnote p.ytlinks a{display:inline-block;margin-right:16px}
+.ytbox p.ytmeta,.ytbox p.ytlinks{font-size:15px;color:var(--soft);margin:8px 0 0;line-height:1.45}
+.ytbox p.ytlinks a{display:inline-block;margin-right:16px}
+.ytbox p.ythint[hidden]{display:none}
 .ytclose{margin-top:10px}
 .ytclose[hidden]{display:none}
-.xnote .src{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin:4px 0 0}
+.xnote .src{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin:4px 0 0;clear:both}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rows li{border-bottom:1px solid var(--line)}
 .row{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:10px 6px;font-size:17px}
@@ -249,12 +255,14 @@ table.gt{border-collapse:collapse;width:100%;min-width:660px;font-size:16px;line
 <div class="wrap" id="tourview">
   <nav class="list" id="nav" aria-label="Scenes"></nav>
   <main class="stage" id="stage">
+    <div class="shead" id="shead"><div class="sheadt">
     <div class="kicker" id="kicker"></div>
     <h1 id="title" tabindex="-1"></h1>
     <p class="intro" id="intro"></p>
     <div class="flagbox" id="flagbox" hidden></div>
     <p class="how" id="how">Point at any gold box in the picture to see what it is. Click a box to keep its card open; click it again, or press Escape, to close it. On a phone, tap.</p>
     <p class="how swipe" id="swipe" hidden>This picture is wide. Slide it sideways with your finger to see all of it.</p>
+    </div><section id="svids" hidden></section></div>
     <div class="picwrap" id="picwrap"><div class="pic" id="pic"><img id="img" alt=""></div></div>
     <section id="guide" hidden></section>
     <div class="tools">
@@ -263,7 +271,6 @@ table.gt{border-collapse:collapse;width:100%;min-width:660px;font-size:16px;line
       <button class="btn primary" id="next">Next picture</button>
     </div>
     <section id="deep" hidden></section>
-    <section id="svids" hidden></section>
     <section id="notes" hidden></section>
     <h2 class="sub" id="foldh"><button class="fold" id="fold" aria-expanded="false" aria-controls="rows"><span class="tri" aria-hidden="true"></span><span id="foldt">Everything in this picture</span></button></h2>
     <ul class="rows" id="rows" hidden></ul>
@@ -2054,7 +2061,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat"]}, {"name": "Code", 
     $("prev").textContent = backCode ? "Back to " + U.tab : (!isGuide && backTo >= 0) ? (scenes[order[backTo]].guide ? "Back to the steps" : "Back to where you were") : "Back";
     if (isGuide){
       backTo = -1;
-      $("swipe").hidden = true; $("rows").hidden = true; $("rows").innerHTML = ""; $("notes").hidden = true; $("notes").innerHTML = ""; $("svids").hidden = true; $("svids").innerHTML = "";
+      $("swipe").hidden = true; $("rows").hidden = true; $("rows").innerHTML = ""; $("notes").hidden = true; $("notes").innerHTML = ""; $("svids").hidden = true; $("svids").innerHTML = ""; $("shead").className = "shead";
       var oldg = pic.querySelectorAll(".spot"); for (k = 0; k < oldg.length; k++) pic.removeChild(oldg[k]);
       spotEls = {}; rowEls = {};
       buildGuide(sc.guide);
@@ -2100,11 +2107,11 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat"]}, {"name": "Code", 
       nh = "<h2 class=\"sub\">" + esc(DATA.notesHead || "Good to know") + "</h2><p class=\"lead\">" + esc(DATA.notesLead) + "</p>";
       for (k = 0; k < ns.length; k++){
         nh += "<div class=\"xnote\"><h3>" + (ns.length > 1 ? "<span class=\"num\">" + (k + 1) + "</span>" : "") + esc(ns[k].h) + "</h3>";
+        if (ns[k].video) nh += videoHtml(ns[k].video);
         for (j = 0; j < ns[k].p.length; j++){
           nh += "<p>" + esc(ns[k].p[j]) + "</p>";
           if (j === 1 && ns[k].code) nh += "<pre>" + esc(ns[k].code) + "</pre>";
         }
-        if (ns[k].video) nh += videoHtml(ns[k].video);
         nh += "<p class=\"src\">Sources: ";
         for (q = 0; q < ns[k].src.length; q++){
           s2 = DATA.sources[ns[k].src[q]];
@@ -2116,7 +2123,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat"]}, {"name": "Code", 
     $("notes").innerHTML = nh; $("notes").hidden = !ns.length;
     var sv = sc.videos || [], vh = "";
     for (k = 0; k < sv.length; k++) vh += videoHtml(sv[k]);
-    $("svids").innerHTML = vh; $("svids").hidden = !sv.length;
+    $("svids").innerHTML = vh; $("svids").hidden = !sv.length; $("shead").className = sv.length ? "shead hasvid" : "shead";
     $("foldt").textContent = "Everything in this picture (" + sc.cards.length + (sc.cards.length === 1 ? " item" : " items") + ")";
     var rs = $("rows").querySelectorAll(".row");
     for (k = 0; k < rs.length; k++){ rowEls[rs[k].getAttribute("data-key")] = rs[k]; wire(rs[k], rs[k].getAttribute("data-key"), true); }
@@ -2134,8 +2141,8 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat"]}, {"name": "Code", 
     var k = vids.push(v) - 1, h = "<div class=\"ytbox\" data-yt=\"" + k + "\"><p class=\"ythead\">" + esc(v.lead) + "</p>" +
       "<div class=\"ytframe\">" + playBtn(v) + "</div>" +
       "<button class=\"btn ytclose\" hidden>Close the video</button>" +
-      "<p class=\"ytmeta\">" + esc(v.channel) + " on YouTube. Published " + esc(v.date) + ". " + esc(v.length) + ". " + esc(v.note) + "</p>" +
-      "<p class=\"ytmeta\">Nothing loads from YouTube until you press play. If the video does not start by itself, press play once more inside the player.</p>" +
+      "<p class=\"ytmeta ythint\" hidden>If the video does not start by itself, press play once more inside the player.</p>" +
+      "<p class=\"ytmeta\">" + esc(v.channel) + " on YouTube. Published " + esc(v.date) + ". " + esc(v.length) + ". " + esc(v.note) + " Nothing loads from YouTube until you press play.</p>" +
       "<p class=\"ytlinks\"><a href=\"https://www.youtube.com/watch?v=" + esc(v.id) + "\" target=\"_blank\" rel=\"noopener\">Watch it on YouTube</a>" +
       "<a href=\"" + esc(v.channelUrl) + "\" target=\"_blank\" rel=\"noopener\">" + esc(v.channel) + ", " + esc(v.who || "IBM") + "'s channel on YouTube</a></p>";
     if (v.also) h += "<p class=\"ytmeta\">" + esc(v.also.lead) + " <a href=\"https://www.youtube.com/watch?v=" + esc(v.also.id) + "\" target=\"_blank\" rel=\"noopener\">" + esc(v.also.title) + "</a> (" + esc(v.also.date) + ", " + esc(v.also.length) + ").</p>";
@@ -2154,9 +2161,9 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat"]}, {"name": "Code", 
     fr = box.querySelector(".ytframe"); cl = box.querySelector(".ytclose");
     if (/ytplay/.test(t.className)){
       fr.innerHTML = "<iframe src=\"https://www.youtube-nocookie.com/embed/" + esc(v.id) + "?autoplay=1&amp;rel=0\" title=\"" + esc(v.who || "IBM") + "'s video: " + esc(v.title) + "\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>";
-      cl.hidden = false; cl.focus();
+      cl.hidden = false; box.querySelector(".ythint").hidden = false; cl.focus();
     } else {
-      fr.innerHTML = playBtn(v); cl.hidden = true; fr.querySelector(".ytplay").focus();
+      fr.innerHTML = playBtn(v); cl.hidden = true; box.querySelector(".ythint").hidden = true; fr.querySelector(".ytplay").focus();
     }
   });
   $("prev").addEventListener("click", function(){
@@ -2206,8 +2213,8 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat"]}, {"name": "Code", 
       for (j = 0; j < sc.notes.length; j++){
         n = sc.notes[j];
         h += "<div class=\"xnote\"><h3><span class=\"num\">" + (j + 1) + "</span>" + esc(n.h) + "</h3>";
-        for (c = 0; c < n.p.length; c++){ h += "<p>" + esc(n.p[c]) + "</p>"; if (c === 1 && n.code) h += "<pre>" + esc(n.code) + "</pre>"; }
         if (n.video) h += videoHtml(n.video);
+        for (c = 0; c < n.p.length; c++){ h += "<p>" + esc(n.p[c]) + "</p>"; if (c === 1 && n.code) h += "<pre>" + esc(n.code) + "</pre>"; }
         h += srcLine(n.src, "src") + "</div>";
       }
     } else if (s.kind === "cards"){

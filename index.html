@@ -64,6 +64,11 @@ body.plain .spot:hover,body.plain .spot:focus-visible,body.plain .spot.on{border
 .btn.plain{border-color:transparent;color:var(--soft);font-weight:500;padding:8px 10px}
 .btn[disabled]{opacity:.4;cursor:default}
 h2.sub{font-size:20px;margin:26px 0 8px}
+.fold{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.fold:hover{background:var(--card)}
+.fold .tri{flex:0 0 auto;width:0;height:0;border-left:8px solid var(--soft);border-top:6px solid transparent;border-bottom:6px solid transparent;transition:transform .15s}
+.fold[aria-expanded="true"] .tri{transform:rotate(90deg)}
+.rows[hidden]{display:none}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rows li{border-bottom:1px solid var(--line)}
 .row{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:10px 6px;font-size:17px}
@@ -113,8 +118,8 @@ h2.sub{font-size:20px;margin:26px 0 8px}
       <button class="btn plain" id="plain" aria-pressed="false">Hide the gold boxes</button>
       <button class="btn primary" id="next">Next picture</button>
     </div>
-    <h2 class="sub">Everything in this picture</h2>
-    <ul class="rows" id="rows"></ul>
+    <h2 class="sub"><button class="fold" id="fold" aria-expanded="false" aria-controls="rows"><span class="tri" aria-hidden="true"></span><span id="foldt">Everything in this picture</span></button></h2>
+    <ul class="rows" id="rows" hidden></ul>
   </main>
 </div>
 <div class="foot">
@@ -263,6 +268,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat"]}, {"name": "Code", 
       h += "<li><button class=\"row\" data-key=\"" + esc(c.key) + "\"><b>" + (k + 1) + "</b><div>" + esc(c.name) + "<br><span>" + esc(c.what) + "</span></div></button></li>";
     }
     $("rows").innerHTML = h;
+    $("foldt").textContent = "Everything in this picture (" + sc.cards.length + (sc.cards.length === 1 ? " item" : " items") + ")";
     var rs = $("rows").querySelectorAll(".row");
     for (k = 0; k < rs.length; k++){ rowEls[rs[k].getAttribute("data-key")] = rs[k]; wire(rs[k], rs[k].getAttribute("data-key"), true); }
     var it = $("nav").querySelectorAll(".item");
@@ -280,6 +286,12 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat"]}, {"name": "Code", 
     document.body.className = on ? "plain" : "";
     this.setAttribute("aria-pressed", on ? "true" : "false");
     this.textContent = on ? "Show the gold boxes" : "Hide the gold boxes";
+  });
+  $("fold").addEventListener("click", function(){
+    var openNow = this.getAttribute("aria-expanded") === "true";
+    this.setAttribute("aria-expanded", openNow ? "false" : "true");
+    $("rows").hidden = openNow;
+    if (openNow && openKey !== null) close(false);
   });
   pic.addEventListener("click", function(){ if (pinned) close(false); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && openKey !== null) close(pinned); });

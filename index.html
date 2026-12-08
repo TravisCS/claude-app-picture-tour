@@ -101,12 +101,34 @@ a{color:var(--blue)}
 .banner{max-width:1240px;margin:16px auto 0;padding:12px 18px;border-radius:12px;background:var(--card);border:1px solid var(--amber);font-size:16px}
 .banner[hidden]{display:none}
 .banner b{color:var(--amber)}
-.wrap{max-width:1240px;margin:0 auto;padding:24px;display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
-.list{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
-.list h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:12px 10px 4px;font-weight:600}
-.item{display:block;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 10px;font-size:16px;line-height:1.3}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 24px 24px;display:block}
+/* the picture tour's tabs: a row of chapters, then a row of the pictures in the chosen chapter; both stay at the top */
+.list{background:var(--card);border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);padding:8px 12px;position:sticky;top:var(--toph,62px);z-index:4;margin:0 0 16px}
+.chrow{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 0 8px}
+.chrow::-webkit-scrollbar,.strip .scenes::-webkit-scrollbar{display:none}
+.strip.all .scenes::-webkit-scrollbar{display:block}
+.chtab{flex:none;border:0;background:none;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);white-space:nowrap}
+.chtab .chn{font-weight:600;letter-spacing:0;margin-left:6px;opacity:.8}
+.chtab:hover{background:var(--chip)}
+.chtab[aria-selected="true"]{background:var(--chip);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.strip{display:flex;align-items:flex-start;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.strip .sgroups{flex:1 1 auto;min-width:0}
+.strip .scenes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.strip .scenes[hidden]{display:none}
+.strip.all .scenes{flex-wrap:wrap;overflow:auto;max-height:42vh;scrollbar-width:thin}
+.sbtn{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-size:15px;font-weight:600;line-height:1.3;white-space:nowrap}
+.sbtn:hover{background:var(--chip)}
+.sbtn[disabled]{opacity:.4}
+.sbtn .nw{display:none}
+.btn.stepb{margin:2px 0 4px;padding:8px 14px;font-size:15px;border-color:var(--gold)}
+/* the gold boxes carry their own stacking numbers; keep them inside the picture so they never show through the tabs stuck above */
+.pic{z-index:0}
+.item{flex:none;display:inline-flex;align-items:center;background:none;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:15px;line-height:1.3;white-space:nowrap}
+.item .inum{display:inline-block;min-width:1.4em;margin-right:6px;font-weight:700;color:var(--soft);text-align:center}
 .item:hover{background:var(--chip)}
-.item[aria-current="true"]{background:var(--chip);font-weight:600}
+.item[aria-current="true"]{background:var(--gold);color:#1a1200;border-color:var(--gold);font-weight:700}
+.item[aria-current="true"] .inum{color:#1a1200}
+.item[aria-current="true"] .flagpill{background:#1a1200;color:var(--gold)}
 .stage{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:30px 34px 26px;min-width:0}
 .kicker{color:var(--soft);font-size:15px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 h1{font-size:32px;line-height:1.15;margin:8px 0 8px;letter-spacing:-.01em}
@@ -157,7 +179,7 @@ h2.sub{font-size:20px;margin:26px 0 8px}
 .flagbox h2 .flagpill{margin:0 8px 0 0;font-size:13px}
 .flagbox p{margin:0 0 10px}
 .flagbox .btn{margin:0 8px 6px 0}
-.navtry{display:block;width:calc(100% - 20px);margin:6px 10px 2px;text-align:left;border:1px solid var(--gold);border-radius:10px;padding:9px 10px;background:rgba(255,176,0,.08);font-size:15px;font-weight:600;line-height:1.3}
+.navtry{flex:none;margin-left:auto;text-align:left;border:1px solid var(--gold);border-radius:10px;padding:7px 10px;background:rgba(255,176,0,.08);font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap}
 #deep[hidden]{display:none}
 #deep h2{font-size:20px;margin:22px 0 4px}
 #deep p{color:var(--soft);font-size:16px;margin:0 0 8px}
@@ -227,8 +249,13 @@ body.locked{overflow:hidden}
 .tip .src{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin:10px 0 0}
 .tip .src.none{color:var(--amber)}
 .tip .tipbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tip .shut,.tip .goto{display:none}
+.tip .shut,.tip .goto,.tip .cyc{display:none}
 .tip.pinned .shut,.tip.pinned .goto{display:inline-block}
+.tip.pinned .cyc{display:flex}
+/* Previous box / Next box: step through every box of the picture without closing the card */
+.tip .cyc{align-items:center;gap:8px;position:sticky;bottom:-14px;margin:10px -18px -14px;padding:10px 18px 14px;border-top:1px solid var(--line);background:var(--card);border-radius:0 0 14px 14px}
+.tip .cyc .btn{padding:8px 12px;font-size:15px}
+.tip .cyc .cpos{flex:1 1 auto;text-align:center;font-size:14px;color:var(--soft)}
 .tip .goto{border-color:var(--gold);text-align:left}
 .tip .hint{font-size:13px;color:var(--soft);margin:8px 0 0}
 .tip.pinned .hint{display:none}
@@ -268,17 +295,32 @@ table.gt{border-collapse:collapse;width:100%;min-width:660px;font-size:16px;line
   .tab{flex:1 1 0;padding:11px 2px;font-size:15px;text-align:center}
 }
 @media (max-width:900px){
-  .wrap{grid-template-columns:1fr;padding:14px}
-  .list{position:static;max-height:none;overflow:visible}
-  .list .scenes{display:flex;flex-wrap:wrap;gap:4px}
-  .item{width:auto;padding:7px 10px;border:1px solid var(--line);font-size:15px}
+  .wrap{padding:10px 14px 14px}
+  .list{padding:6px 8px;margin-bottom:12px}
+  .chrow{padding-bottom:6px}
+  .chtab{padding:7px 9px;font-size:13px}
+  .sbtn{padding:7px 10px}
+  .navtry{margin-left:6px}
+  .item{padding:7px 10px}
+  .strip{gap:6px}
+}
+@media (max-width:520px){
+  /* on a phone the picture tour keeps only its own tabs at the top; the three page tabs scroll away with the page */
+  body.intour .top{position:static}
+  body.intour .list{top:0;border-radius:0 0 14px 14px}
+  .sbtn .wd{display:none}
+  .sbtn .nw{display:inline}
+  .sbtn{padding:7px 12px;font-size:17px}
+  #sall{font-size:15px}
+}
+@media (max-width:900px){
   .stage{padding:20px 16px}
   h1{font-size:26px}
   .top{padding:12px 14px 10px}
 }
 </style>
 </head>
-<body>
+<body class="intour">
 <div class="top"><div class="top-row"><div class="brand" id="brandonly">Claude App Picture Tour</div><div class="toptabs" id="toptabs" role="tablist" aria-label="Parts of this guide" hidden></div><div class="count" id="count"></div></div></div>
 <div class="banner" id="draft" hidden><b>Draft.</b> This tour has not had its independent review yet. The pictures are from a Mac on December 7, 2026; the app changes often, so your screen may look a little different.</div>
 <div class="wrap" id="tourview">
@@ -289,8 +331,9 @@ table.gt{border-collapse:collapse;width:100%;min-width:660px;font-size:16px;line
     <h1 id="title" tabindex="-1"></h1>
     <p class="intro" id="intro"></p>
     <div class="flagbox" id="flagbox" hidden></div>
-    <p class="how" id="how">Point at any gold box in the picture to see what it is. Click a box to keep its card open; click it again, or press Escape, to close it. On a phone, tap.</p>
+    <p class="how" id="how">Point at any gold box in the picture to see what it is. Click a box to keep its card open; click it again, or press Escape, to close it. On a phone, tap. Looking for one thing? Click the part of the picture where it is: an open card has Next box and Previous box to step through every box on the picture, and a gold button when that part has a picture of its own.</p>
     <p class="how swipe" id="swipe" hidden>This picture is wide. Slide it sideways with your finger to see all of it.</p>
+    <button class="btn stepb" id="stepbtn">Step through every box on this picture</button>
     </div><section id="svids" hidden></section></div>
     <div class="picwrap" id="picwrap"><div class="pic" id="pic"><img id="img" alt=""></div></div>
     <section id="guide" hidden></section>
@@ -1844,23 +1887,62 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
   var tip = $("tip"), pic = $("pic"), warmed = {};
   if (CONFIG.draft) $("draft").hidden = false;
 
+  var chFirst = [];
+  /* the height of everything that stays stuck to the top of the picture tour: the top bar and the tabs under it */
+  function stuckH(){ var t = document.querySelector(".top"), n = $("nav"); return (t && getComputedStyle(t).position === "sticky" ? t.offsetHeight : 0) + (n && !$("tourview").hidden ? n.offsetHeight : 0); }
+  /* after a tab or arrow press: if the reader had scrolled down, go back up to the start of the new picture, with the tabs still at the top */
+  function toStage(){ var y = $("stage").getBoundingClientRect().top + (window.scrollY || 0) - stuckH() - 12; if ((window.scrollY || 0) > y) window.scrollTo(0, Math.max(0, y)); }
+  /* show the chapter of the current picture, mark its tab and its picture button, and bring that button into its row */
+  function navMark(){
+    var it = $("nav").querySelectorAll(".item"), k, c, at = 0, g, b, row;
+    for (c = 0; c < chFirst.length; c++) if (cur >= chFirst[c]) at = c;
+    for (k = 0; k < it.length; k++) it[k].setAttribute("aria-current", k === cur ? "true" : "false");
+    for (c = 0; c < chFirst.length; c++){
+      b = $("ch-" + c); g = $("sg-" + c); if (!b || !g) continue;
+      b.setAttribute("aria-selected", c === at ? "true" : "false"); b.tabIndex = c === at ? 0 : -1; g.hidden = c !== at;
+    }
+    row = $("sg-" + at); b = it[cur];
+    if (row && b){ row.scrollLeft = Math.max(0, b.offsetLeft - row.offsetLeft - Math.max(0, (row.clientWidth - b.offsetWidth) / 2)); if ($("strip").className.indexOf(" all") >= 0) row.scrollTop = Math.max(0, b.offsetTop - row.offsetTop - 8); }
+    b = $("ch-" + at); row = $("chrow"); if (b && row) row.scrollLeft = Math.max(0, Math.min(row.scrollLeft, b.offsetLeft - row.offsetLeft), b.offsetLeft - row.offsetLeft + b.offsetWidth - row.clientWidth);
+    if ($("sprev")) $("sprev").disabled = cur === 0;
+    if ($("snext")) $("snext").disabled = cur === order.length - 1;
+  }
   function buildNav(){
-    var h = DATA.takeover ? "<button class=\"navtry\" id=\"navtry\">" + esc(DATA.takeover.nav) + "</button>" : "", n = 0, c, k, s;
+    var h = "<div class=\"chrow\" id=\"chrow\" role=\"tablist\" aria-label=\"Chapters of the picture tour\">", g = "", n = 0, c, k, s;
+    chFirst = [];
     for (c = 0; c < DATA.chapters.length; c++){
-      h += "<h2>" + esc(DATA.chapters[c].name) + "</h2><div class=\"scenes\">";
+      chFirst.push(n);
+      h += "<button class=\"chtab\" role=\"tab\" id=\"ch-" + c + "\" data-c=\"" + c + "\" aria-selected=\"false\" tabindex=\"-1\" aria-label=\"" + esc(DATA.chapters[c].name + ", " + DATA.chapters[c].scenes.length + (DATA.chapters[c].scenes.length === 1 ? " picture" : " pictures")) + "\">" + esc(DATA.chapters[c].name) + "<span class=\"chn\">" + DATA.chapters[c].scenes.length + "</span></button>";
+      g += "<div class=\"scenes\" id=\"sg-" + c + "\" data-c=\"" + c + "\" hidden>";
       for (k = 0; k < DATA.chapters[c].scenes.length; k++){
         s = DATA.chapters[c].scenes[k];
-        h += "<button class=\"item\" data-i=\"" + n + "\">" + esc(scenes[s].title) + (scenes[s].flag ? "<span class=\"flagpill\">" + esc(scenes[s].flag.tag) + "</span>" : "") + "</button>"; n++;
+        g += "<button class=\"item\" data-i=\"" + n + "\"><span class=\"inum\">" + (k + 1) + "</span>" + esc(scenes[s].title) + (scenes[s].flag ? "<span class=\"flagpill\">" + esc(scenes[s].flag.tag) + "</span>" : "") + "</button>"; n++;
       }
-      h += "</div>";
+      g += "</div>";
     }
+    h += (DATA.takeover ? "<button class=\"navtry\" id=\"navtry\">" + esc(DATA.takeover.nav) + "</button>" : "") + "</div>";
+    h += "<div class=\"strip\" id=\"strip\"><button class=\"sbtn\" id=\"sprev\" aria-label=\"Previous picture\">\u2039<span class=\"wd\"> Back</span></button><div class=\"sgroups\" id=\"sgroups\">" + g + "</div><button class=\"sbtn\" id=\"sall\" aria-pressed=\"false\" aria-label=\"Show all the pictures of this chapter\"><span class=\"wd\">Show all</span><span class=\"nw\">All</span></button><button class=\"sbtn\" id=\"snext\" aria-label=\"Next picture\"><span class=\"wd\">Next </span>\u203a</button></div>";
     $("nav").innerHTML = h;
     if ($("navtry")) $("navtry").addEventListener("click", openTakeover);
+    if ($("stepbtn")) $("stepbtn").addEventListener("click", function(e){ e.stopPropagation(); stepStart(); });
+    var ct = $("chrow").querySelectorAll(".chtab");
+    for (k = 0; k < ct.length; k++){
+      ct[k].addEventListener("click", function(){ backTo = -1; backCode = false; show(chFirst[+this.getAttribute("data-c")], false); toStage(); this.focus({ preventScroll: true }); });
+      ct[k].addEventListener("keydown", function(e){
+        var at = +this.getAttribute("data-c"), N = DATA.chapters.length, to;
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+        e.preventDefault(); to = e.key === "Home" ? 0 : e.key === "End" ? N - 1 : (at + (e.key === "ArrowRight" ? 1 : N - 1)) % N;
+        backTo = -1; backCode = false; show(chFirst[to], false); toStage(); $("ch-" + to).focus({ preventScroll: true });
+      });
+    }
+    $("sprev").addEventListener("click", function(){ if (cur > 0){ backTo = -1; backCode = false; show(cur - 1, false); toStage(); } });
+    $("snext").addEventListener("click", function(){ if (cur < order.length - 1){ backTo = -1; backCode = false; show(cur + 1, false); toStage(); } });
+    $("sall").addEventListener("click", function(){ var on = $("strip").className.indexOf(" all") < 0; $("strip").className = "strip" + (on ? " all" : ""); this.setAttribute("aria-pressed", on ? "true" : "false"); this.innerHTML = on ? "<span class=\"wd\">Show one row</span><span class=\"nw\">Less</span>" : "<span class=\"wd\">Show all</span><span class=\"nw\">All</span>"; navMark(); });
     var b = $("nav").querySelectorAll(".item");
-    for (k = 0; k < b.length; k++) b[k].addEventListener("click", function(){ backTo = -1; backCode = false; show(+this.getAttribute("data-i"), true); });
+    for (k = 0; k < b.length; k++) b[k].addEventListener("click", function(){ backTo = -1; backCode = false; show(+this.getAttribute("data-i"), false); toStage(); $("title").focus({ preventScroll: true }); });
   }
 
-  function cardHtml(c){
+  function cardHtml(c, at, total){
     var h = "<h3>" + esc(c.name) + "</h3>" +
       "<p><b>What it is</b>" + esc(c.what) + "</p>" +
       "<p><b>What it is for</b>" + esc(c.why) + "</p>" +
@@ -1877,6 +1959,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
     }
     if (c.more && c.more.length) h += "<button class=\"btn more\" id=\"morebtn\">Read the full explanation</button>";
     h += "<p class=\"hint\">Click to keep this card open.</p><div class=\"tipbtns\">" + (c.go && scenes[c.go] ? "<button class=\"btn goto\" id=\"gotobtn\">Go to the picture about this: " + esc(scenes[c.go].title) + "</button>" : "") + "<button class=\"btn shut\" id=\"shut\">Close this card</button></div>";
+    if (total > 1) h += "<div class=\"cyc\"><button class=\"btn\" id=\"cprev\">\u2039 Previous box</button><span class=\"cpos\" id=\"cpos\">Box " + (at + 1) + " of " + total + "</span><button class=\"btn\" id=\"cnext\">Next box \u203a</button></div>";
     return h;
   }
 
@@ -2019,17 +2102,32 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
   }
 
   function open(key, pin){
-    var sc = scenes[order[cur]], c = null, k;
-    for (k = 0; k < sc.cards.length; k++) if (sc.cards[k].key === key) c = sc.cards[k];
+    var sc = scenes[order[cur]], c = null, k, at = 0;
+    for (k = 0; k < sc.cards.length; k++) if (sc.cards[k].key === key){ c = sc.cards[k]; at = k; }
     if (!c) return;
     openKey = key; pinned = !!pin;
-    tip.innerHTML = cardHtml(c); tip.hidden = false;
+    tip.innerHTML = cardHtml(c, at, sc.cards.length); tip.hidden = false;
+    var cp = $("cprev"), cn = $("cnext");
+    if (cp) cp.addEventListener("click", function(e){ e.stopPropagation(); stepCard(at, -1, "cprev"); });
+    if (cn) cn.addEventListener("click", function(e){ e.stopPropagation(); stepCard(at, 1, "cnext"); });
     var sh = $("shut"); if (sh) sh.addEventListener("click", function(){ close(true); });
     var gb = $("gotobtn"); if (gb) gb.addEventListener("click", function(e){ e.stopPropagation(); goTo(c.go); });
     var mb = $("morebtn"); if (mb) mb.addEventListener("click", function(e){ e.stopPropagation(); readCard(key, spotEls[key] || this); });
     mark(); place();
   }
 
+  /* Previous box / Next box: open the neighbouring card of this picture, bring its box into view, keep the same button under the finger */
+  function stepCard(at, d, btn){
+    var sc = scenes[order[cur]], n = sc.cards.length, key = sc.cards[(at + d + n) % n].key, el = spotEls[key], r, top;
+    if (el && el.getBoundingClientRect){
+      r = el.getBoundingClientRect(); top = stuckH() + 8;
+      if (r.top < top || r.bottom > window.innerHeight - 10) el.scrollIntoView({ block: "center" });
+    }
+    open(key, true);
+    if ($(btn)) $(btn).focus({ preventScroll: true });
+  }
+  /* "Step through every box": open the first card and leave Next box under the finger */
+  function stepStart(){ var sc = scenes[order[cur]]; if (!sc.cards || !sc.cards.length) return; stepCard(-1, 1, "cnext"); }
   function close(refocus){
     if (openKey === null) return;
     var was = pinned, key = openKey;
@@ -2049,7 +2147,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
       if (pinned && openKey === key){ close(false); return; }
       if (isRow && spotEls[key] && spotEls[key].scrollIntoView){
         var r = spotEls[key].getBoundingClientRect();
-        if (r.top < 70 || r.bottom > window.innerHeight - 10) spotEls[key].scrollIntoView({block:"center"});
+        if (r.top < stuckH() + 8 || r.bottom > window.innerHeight - 10) spotEls[key].scrollIntoView({block:"center"});
       }
       open(key, true);
     });
@@ -2085,7 +2183,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
     var db = $("deep").querySelectorAll(".deepb");
     for (k = 0; k < db.length; k++) db[k].addEventListener("click", function(){ readCard(this.getAttribute("data-key"), this); });
     $("count").textContent = (isGuide ? "Page " : "Picture ") + (cur + 1) + " of " + order.length;
-    $("picwrap").hidden = isGuide; $("how").hidden = isGuide; $("foldh").hidden = isGuide; $("plain").hidden = isGuide;
+    $("picwrap").hidden = isGuide; $("how").hidden = isGuide; $("stepbtn").hidden = isGuide || sc.cards.length < 2; $("foldh").hidden = isGuide; $("plain").hidden = isGuide;
     $("guide").hidden = !isGuide;
     $("prev").textContent = backCode ? "Back to " + backPage.tab : (!isGuide && backTo >= 0) ? (scenes[order[backTo]].guide ? "Back to the steps" : "Back to where you were") : "Back";
     if (isGuide){
@@ -2109,7 +2207,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
     img.width = sc.w; img.height = sc.h;
     for (k = cur - 1; k <= cur + 2; k++) if (k >= 0 && k < order.length && k !== cur && scenes[order[k]].img && !warmed[order[k]]){ warmed[order[k]] = new Image(); warmed[order[k]].src = "shots/" + scenes[order[k]].img; }   // fetch the neighbours ahead of time
     img.alt = "Screenshot of the Claude app: " + sc.title;
-    pic.style.maxWidth = (sc.h / sc.w > 1.05 ? 560 : (sc.w < 900 ? sc.w : 1100)) + "px";
+    pic.style.maxWidth = (sc.h / sc.w > 1.05 ? 560 : (sc.w < 900 ? sc.w : 940)) + "px";
     fit();
     var old = pic.querySelectorAll(".spot"); for (k = 0; k < old.length; k++) pic.removeChild(old[k]);
     spotEls = {}; rowEls = {};
@@ -2157,8 +2255,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
     var rs = $("rows").querySelectorAll(".row");
     for (k = 0; k < rs.length; k++){ rowEls[rs[k].getAttribute("data-key")] = rs[k]; wire(rs[k], rs[k].getAttribute("data-key"), true); }
     }
-    var it = $("nav").querySelectorAll(".item");
-    for (k = 0; k < it.length; k++) it[k].setAttribute("aria-current", k === cur ? "true" : "false");
+    navMark();
     $("prev").disabled = cur === 0 && backTo < 0 && !backCode;
     $("next").disabled = cur === order.length - 1;
     try { history.replaceState(null, "", "#" + id); } catch (e) {}
@@ -2328,7 +2425,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
     if (!p) v = "tour";
     if (v === view && !(p && !$("uccbody").innerHTML)){ if (focus) $(p ? "utitle" : "title").focus(); return; }
     close(false); closeReader();
-    view = v; P = p;
+    view = v; P = p; document.body.classList.toggle("intour", !p);
     $("tourview").hidden = !!p; $("ucc").hidden = !p; $("count").hidden = !!p;
     for (k = 0; k < VIEWS.length; k++){ b = $("tt-" + VIEWS[k].id); if (!b) continue; b.setAttribute("aria-selected", VIEWS[k].id === v ? "true" : "false"); b.tabIndex = VIEWS[k].id === v ? 0 : -1; }
     if (p){ renderCode(); try { history.replaceState(null, "", pageHash(p)); } catch (e) {} window.scrollTo(0, 0); if (focus) $("utitle").focus(); }
@@ -2338,7 +2435,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
   function seeFromCode(id){
     var n; for (n = 0; n < order.length; n++) if (order[n] === id){ codeY = window.scrollY || 0; backView = view; backPage = P; showView("tour", false); backTo = -1; backCode = true; show(n, true); return; }
   }
-  function goView(v){ if (v === "tour"){ backCode = false; showView("tour", false); show(cur, false); } else showView(v, false); }
+  function goView(v){ if (v === "tour"){ backCode = false; showView("tour", false); show(cur, false); window.scrollTo(0, 0); } else showView(v, false); }
   if (PAGES.length){
     (function(){
       var k, h = "";

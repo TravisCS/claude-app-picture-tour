@@ -312,6 +312,11 @@ table.gt{border-collapse:collapse;width:100%;min-width:660px;font-size:16px;line
   .sbtn .nw{display:inline}
   .sbtn{padding:7px 12px;font-size:17px}
   #sall{font-size:15px}
+  /* the full list of a chapter gets a row of its own under the buttons, one picture per line, and a long name wraps instead of being cut off */
+  .strip.all{flex-wrap:wrap}
+  .strip.all .sgroups{order:5;flex:1 1 100%}
+  .strip.all #sall{margin-left:auto}
+  .strip.all .item{flex:1 1 100%;white-space:normal;text-align:left}
 }
 @media (max-width:900px){
   .stage{padding:20px 16px}

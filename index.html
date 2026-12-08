@@ -83,10 +83,11 @@ a{color:var(--blue)}
   .ucc .smark i{min-width:20px;height:18px;font-size:12px;line-height:18px;left:-2px}
 }
 #svids[hidden]{display:none}
+/* a picture's videos sit under the picture and its buttons: the picture comes first */
+#svids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px;align-items:start;margin:18px 0 0}
 #svids .ytbox{border-top:0;padding-top:0;margin:4px 0 14px}
 .sheadt{min-width:0}
-.shead.hasvid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,46%);gap:8px 26px;align-items:start}
-@media (max-width:900px){ .shead.hasvid{display:block} #svids .ytbox{margin:14px 0 8px} }
+@media (max-width:900px){ #svids{display:block} #svids .ytbox{margin:14px 0 8px} }
 @media (max-width:520px){
   .top-row{flex-wrap:wrap;gap:6px 12px}
   .toptabs{flex-wrap:wrap;gap:5px}
@@ -339,7 +340,7 @@ table.gt{border-collapse:collapse;width:100%;min-width:660px;font-size:16px;line
     <p class="how" id="how">Point at any gold box in the picture to see what it is. Click a box to keep its card open; click it again, or press Escape, to close it. On a phone, tap. Looking for one thing? Click the part of the picture where it is: an open card has Next box and Previous box to step through every box on the picture, and a gold button when that part has a picture of its own.</p>
     <p class="how swipe" id="swipe" hidden>This picture is wide. Slide it sideways with your finger to see all of it.</p>
     <button class="btn stepb" id="stepbtn">Step through every box on this picture</button>
-    </div><section id="svids" hidden></section></div>
+    </div></div>
     <div class="picwrap" id="picwrap"><div class="pic" id="pic"><img id="img" alt=""></div></div>
     <section id="guide" hidden></section>
     <div class="tools">
@@ -347,6 +348,7 @@ table.gt{border-collapse:collapse;width:100%;min-width:660px;font-size:16px;line
       <button class="btn plain" id="plain" aria-pressed="false">Hide the gold boxes</button>
       <button class="btn primary" id="next">Next picture</button>
     </div>
+    <section id="svids" hidden></section>
     <section id="deep" hidden></section>
     <section id="notes" hidden></section>
     <h2 class="sub" id="foldh"><button class="fold" id="fold" aria-expanded="false" aria-controls="rows"><span class="tri" aria-hidden="true"></span><span id="foldt">Everything in this picture</span></button></h2>
@@ -2255,7 +2257,7 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
     $("notes").innerHTML = nh; $("notes").hidden = !ns.length;
     var sv = sc.videos || [], vh = "";
     for (k = 0; k < sv.length; k++) vh += videoHtml(sv[k]);
-    $("svids").innerHTML = vh; $("svids").hidden = !sv.length; $("shead").className = sv.length ? "shead hasvid" : "shead";
+    $("svids").innerHTML = vh; $("svids").hidden = !sv.length;
     $("foldt").textContent = "Everything in this picture (" + sc.cards.length + (sc.cards.length === 1 ? " item" : " items") + ")";
     var rs = $("rows").querySelectorAll(".row");
     for (k = 0; k < rs.length; k++){ rowEls[rs[k].getAttribute("data-key")] = rs[k]; wire(rs[k], rs[k].getAttribute("data-key"), true); }

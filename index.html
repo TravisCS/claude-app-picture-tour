@@ -2609,6 +2609,32 @@ var DATA = {"chapters": [{"name": "Chat", "scenes": ["chat", "searchall", "searc
       return;
     }
   })();
+  /* a link to a picture, a tab or a step, followed while the tour is already open in this browser tab: go there, the way a fresh load would.
+     The page's own moves use history.replaceState, which does not fire this, so it runs only for a link or an address typed by hand. */
+  function goHash(){
+    var h = (location.hash || "").replace("#", ""), slug, want, k, j, at, p;
+    try { h = decodeURIComponent(h); } catch (e) {}
+    if (!h) return;
+    slug = h.split("/")[0]; want = h.split("/")[1];
+    for (k = 0; k < SCOPES.length; k++) if (SCOPES[k].slug === slug){
+      showView(SCOPES[k].id, false); j = order.indexOf(want);
+      show(j > SCOPES[k].lo && j <= SCOPES[k].hi ? j : SCOPES[k].lo, false);
+      window.scrollTo(0, 0); return;
+    }
+    for (k = 0; k < PAGES.length; k++) if (PAGES[k].slug === slug){
+      p = PAGES[k]; at = 0;
+      for (j = 0; j < p.sections.length; j++) if (p.sections[j].id === want) at = j;
+      if (P === p){ close(false); closeReader(); pickPart(p.sections[at].id, ""); if (!at) window.scrollTo(0, 0); }
+      else {
+        p.part = at; showView(p.id, false);
+        if (p.pos && at > 0 && $("uanchor")) window.scrollTo(0, Math.max(0, (window.scrollY || 0) + $("uanchor").getBoundingClientRect().top - document.querySelector(".top").offsetHeight));
+      }
+      return;
+    }
+    j = order.indexOf(h);
+    if (j >= 0){ close(false); closeReader(); showView("tour", false); show(j, false); window.scrollTo(0, 0); }
+  }
+  window.addEventListener("hashchange", goHash);
   window.__tour = { order: order, show: show, pickTab: pickTab, showView: showView, views: function(){ var k, o = []; for (k = 0; k < VIEWS.length; k++) o.push(VIEWS[k].id); return o; },
     pickPart: function(id){ var q = P || PAGES[0], k; if (P) pickPart(id, ""); else if (q) for (k = 0; k < q.sections.length; k++) if (q.sections[k].id === id) q.part = k; },
     state: function(){ var q = P || PAGES[0]; return { scope: scope ? scope.id : null, cur: cur, open: openKey, pinned: pinned, tab: curTab, backTo: backTo, reader: !$("reader").hidden, view: view, backCode: backCode, part: q ? q.sections[q.part].id : null }; } };
